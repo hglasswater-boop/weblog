@@ -1,0 +1,44 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # The line a record becomes is one answer on every host, but *where the bytes land* is not:
+        # a rotating handler writes text mode, so the fixture for Windows carries CRLF lines and the
+        # Linux one LF, and the roll decision counts characters against a byte position. Both hosts
+        # must replay their own fixture.
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: gofmt check
+        shell: bash
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "not formatted:"
+            echo "$unformatted"
+            gofmt -d .
+            exit 1
+          fi
+      - name: vet
+        run: go vet ./...
+      - name: test
+        # -race needs a cgo toolchain, so only where one exists. It covers the real risk here:
+        # delivery goes through a queue with a listener goroutine, a Stop can win while records are in
+        # flight, and a rotating handler renames while other writers hold the file open.
+        run: go test ${{ matrix.os == 'ubuntu-latest' && '-race' || '' }} ./...

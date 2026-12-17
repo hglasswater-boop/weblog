@@ -1,0 +1,860 @@
+{
+  "cases": [
+    {
+      "created": 1765000000.25,
+      "error": null,
+      "expected": "2025-12-06 14:46:40,250 - INFO - 012345 - plain ascii line",
+      "kind": "format",
+      "levelno": 20,
+      "message": "plain ascii line",
+      "name": "info-plain",
+      "thread": 12345
+    },
+    {
+      "created": 1765000000.0,
+      "error": null,
+      "expected": "2025-12-06 14:46:40,000 - DEBUG - 000042 - バックアップを開始します",
+      "kind": "format",
+      "levelno": 10,
+      "message": "バックアップを開始します",
+      "name": "debug-japanese",
+      "thread": 42
+    },
+    {
+      "created": 1765000000.999,
+      "error": null,
+      "expected": "2025-12-06 14:46:40,999 - WARNING - 000007 - 警告 🔔 mixed",
+      "kind": "format",
+      "levelno": 30,
+      "message": "警告 🔔 mixed",
+      "name": "warning-emoji",
+      "thread": 7
+    },
+    {
+      "created": 1765000000.5,
+      "error": null,
+      "expected": "2025-12-06 14:46:40,500 - ERROR - 000008 - first\nsecond",
+      "kind": "format",
+      "levelno": 40,
+      "message": "first\nsecond",
+      "name": "error-multiline",
+      "thread": 8
+    },
+    {
+      "created": 1765000000.001,
+      "error": null,
+      "expected": "2025-12-06 14:46:40,001 - CRITICAL - 000009 - 致命的",
+      "kind": "format",
+      "levelno": 50,
+      "message": "致命的",
+      "name": "critical",
+      "thread": 9
+    },
+    {
+      "created": 1765000000.0,
+      "error": null,
+      "expected": "2025-12-06 14:46:40,000 - INFO - 000010 - format %s and 100%%",
+      "kind": "format",
+      "levelno": 20,
+      "message": "format %s and 100%%",
+      "name": "percent-literal",
+      "thread": 10
+    },
+    {
+      "created": 1765000000.0,
+      "error": null,
+      "expected": "2025-12-06 14:46:40,000 - INFO - 000011 - ",
+      "kind": "format",
+      "levelno": 20,
+      "message": "",
+      "name": "empty-message",
+      "thread": 11
+    },
+    {
+      "created": 0.0,
+      "error": null,
+      "expected": "1970-01-01 09:00:00,000 - INFO - 000012 - epoch zero",
+      "kind": "format",
+      "levelno": 20,
+      "message": "epoch zero",
+      "name": "epoch-zero",
+      "thread": 12
+    },
+    {
+      "created": -1.5,
+      "error": null,
+      "expected": "1970-01-01 08:59:58,500 - INFO - 000013 - before the epoch",
+      "kind": "format",
+      "levelno": 20,
+      "message": "before the epoch",
+      "name": "pre-epoch-half",
+      "thread": 13
+    },
+    {
+      "created": -1.23456789,
+      "error": null,
+      "expected": "1970-01-01 08:59:58,765 - INFO - 000024 - negative fraction",
+      "kind": "format",
+      "levelno": 20,
+      "message": "negative fraction",
+      "name": "pre-epoch-fraction",
+      "thread": 24
+    },
+    {
+      "created": -1e-06,
+      "error": null,
+      "expected": "1970-01-01 08:59:59,999 - INFO - 000025 - just below zero",
+      "kind": "format",
+      "levelno": 20,
+      "message": "just below zero",
+      "name": "pre-epoch-tiny",
+      "thread": 25
+    },
+    {
+      "created": 0.0078125,
+      "error": null,
+      "expected": "1970-01-01 09:00:00,007 - INFO - 000014 - rounding tie",
+      "kind": "format",
+      "levelno": 20,
+      "message": "rounding tie",
+      "name": "exact-micro-tie-down",
+      "thread": 14
+    },
+    {
+      "created": -0.0078125,
+      "error": null,
+      "expected": "1970-01-01 08:59:59,992 - INFO - 000026 - negative tie",
+      "kind": "format",
+      "levelno": 20,
+      "message": "negative tie",
+      "name": "exact-micro-tie-negative",
+      "thread": 26
+    },
+    {
+      "created": 5e-07,
+      "error": null,
+      "expected": "1970-01-01 09:00:00,000 - INFO - 000027 - just under half",
+      "kind": "format",
+      "levelno": 20,
+      "message": "just under half",
+      "name": "below-half-micro",
+      "thread": 27
+    },
+    {
+      "created": 0.0088125,
+      "error": null,
+      "expected": "1970-01-01 09:00:00,008 - INFO - 000028 - float product below half",
+      "kind": "format",
+      "levelno": 20,
+      "message": "float product below half",
+      "name": "above-half-micro",
+      "thread": 28
+    },
+    {
+      "created": 0.0015,
+      "error": null,
+      "expected": "1970-01-01 09:00:00,001 - INFO - 000029 - carries nothing",
+      "kind": "format",
+      "levelno": 20,
+      "message": "carries nothing",
+      "name": "quarter-milli",
+      "thread": 29
+    },
+    {
+      "created": 1765000000.9999995,
+      "error": null,
+      "expected": "2025-12-06 14:46:41,000 - INFO - 000015 - carries the second",
+      "kind": "format",
+      "levelno": 20,
+      "message": "carries the second",
+      "name": "fraction-round-up",
+      "thread": 15
+    },
+    {
+      "created": 1765000000.0000005,
+      "error": null,
+      "expected": "2025-12-06 14:46:40,000 - INFO - 000016 - tiny",
+      "kind": "format",
+      "levelno": 20,
+      "message": "tiny",
+      "name": "fraction-truncate",
+      "thread": 16
+    },
+    {
+      "created": 1765000000.1234565,
+      "error": null,
+      "expected": "2025-12-06 14:46:40,123 - INFO - 000017 - half",
+      "kind": "format",
+      "levelno": 20,
+      "message": "half",
+      "name": "half-micro",
+      "thread": 17
+    },
+    {
+      "created": 1765000000.0,
+      "error": null,
+      "expected": "2025-12-06 14:46:40,000 - INFO - 000003 - %06d padding",
+      "kind": "format",
+      "levelno": 20,
+      "message": "%06d padding",
+      "name": "thread-pads",
+      "thread": 3
+    },
+    {
+      "created": 1765000000.0,
+      "error": null,
+      "expected": "2025-12-06 14:46:40,000 - INFO - 234567 - mod 1e6",
+      "kind": "format",
+      "levelno": 20,
+      "message": "mod 1e6",
+      "name": "thread-wraps",
+      "thread": 1234567
+    },
+    {
+      "created": 1765000000.0,
+      "error": null,
+      "expected": "2025-12-06 14:46:40,000 - INFO - 000007 - huge id",
+      "kind": "format",
+      "levelno": 20,
+      "message": "huge id",
+      "name": "thread-huge",
+      "thread": 1000000000000007
+    },
+    {
+      "created": 1765000000.0,
+      "error": null,
+      "expected": "2025-12-06 14:46:40,000 - INFO - 000000 - zero id",
+      "kind": "format",
+      "levelno": 20,
+      "message": "zero id",
+      "name": "thread-zero",
+      "thread": 0
+    },
+    {
+      "created": 1e+18,
+      "error": "OSError",
+      "expected": null,
+      "kind": "format",
+      "levelno": 20,
+      "message": "no such year",
+      "name": "timestamp-huge-positive",
+      "thread": 23
+    },
+    {
+      "created": -1e+18,
+      "error": "OSError",
+      "expected": null,
+      "kind": "format",
+      "levelno": 20,
+      "message": "no such year either",
+      "name": "timestamp-huge-negative",
+      "thread": 30
+    },
+    {
+      "created": 9.223372036854776e+18,
+      "error": "OverflowError",
+      "expected": null,
+      "kind": "format",
+      "levelno": 20,
+      "message": "past time_t",
+      "name": "timestamp-int64-overflow",
+      "thread": 31
+    },
+    {
+      "created": 1765000000.0,
+      "error": null,
+      "expected": "2025-12-06 14:46:40,000 - Level 5 - 000020 - Level 5 spelling",
+      "kind": "format",
+      "levelno": 5,
+      "message": "Level 5 spelling",
+      "name": "level-below-debug",
+      "thread": 20
+    },
+    {
+      "created": 1765000000.0,
+      "error": null,
+      "expected": "2025-12-06 14:46:40,000 - Level 45 - 000021 - Level 45 spelling",
+      "kind": "format",
+      "levelno": 45,
+      "message": "Level 45 spelling",
+      "name": "level-above-error",
+      "thread": 21
+    },
+    {
+      "created": 1765000000.0,
+      "error": null,
+      "expected": "2025-12-06 14:46:40,000 - NOTSET - 000022 - NOTSET spelling",
+      "kind": "format",
+      "levelno": 0,
+      "message": "NOTSET spelling",
+      "name": "level-notset",
+      "thread": 22
+    },
+    {
+      "backup_count": 3,
+      "files": {
+        "app.log": {
+          "bytes": "MjAyNS0xMi0wNiAxNDo0Njo0MCwwMDAgLSBJTkZPIC0gMDAwMDAxIC0gYWFhYQo="
+        },
+        "app.log.1": {
+          "bytes": ""
+        }
+      },
+      "kind": "rotation",
+      "max_bytes": 47,
+      "name": "empty-base-rolls-at-threshold",
+      "pre": {},
+      "pre_dirs": [],
+      "records": [
+        {
+          "bytes": 47,
+          "chars": 47,
+          "created": 1765000000.0,
+          "levelno": 20,
+          "message": "aaaa",
+          "thread": 1
+        }
+      ],
+      "should_rollover": [
+        true
+      ],
+      "stderr_lines": 0,
+      "stderr_written": false
+    },
+    {
+      "backup_count": 3,
+      "files": {
+        "app.log": {
+          "bytes": "MjAyNS0xMi0wNiAxNDo0Njo0MCwwMDAgLSBJTkZPIC0gMDAwMDAxIC0gYWFhYQo="
+        },
+        "app.log.1": {
+          "bytes": "MjAyNS0xMi0wNiAxNDo0Njo0MCwwMDAgLSBJTkZPIC0gMDAwMDAxIC0gYWFhYQo="
+        }
+      },
+      "kind": "rotation",
+      "max_bytes": 94,
+      "name": "rolls-exactly-at-threshold",
+      "pre": {},
+      "pre_dirs": [],
+      "records": [
+        {
+          "bytes": 47,
+          "chars": 47,
+          "created": 1765000000.0,
+          "levelno": 20,
+          "message": "aaaa",
+          "thread": 1
+        },
+        {
+          "bytes": 47,
+          "chars": 47,
+          "created": 1765000000.0,
+          "levelno": 20,
+          "message": "aaaa",
+          "thread": 1
+        }
+      ],
+      "should_rollover": [
+        false,
+        true
+      ],
+      "stderr_lines": 0,
+      "stderr_written": false
+    },
+    {
+      "backup_count": 3,
+      "files": {
+        "app.log": {
+          "bytes": "MjAyNS0xMi0wNiAxNDo0Njo0MCwwMDAgLSBJTkZPIC0gMDAwMDAxIC0gYWFhYQoyMDI1LTEyLTA2IDE0OjQ2OjQwLDAwMCAtIElORk8gLSAwMDAwMDEgLSBhYWFhCg=="
+        }
+      },
+      "kind": "rotation",
+      "max_bytes": 95,
+      "name": "one-byte-over-stays-quiet",
+      "pre": {},
+      "pre_dirs": [],
+      "records": [
+        {
+          "bytes": 47,
+          "chars": 47,
+          "created": 1765000000.0,
+          "levelno": 20,
+          "message": "aaaa",
+          "thread": 1
+        },
+        {
+          "bytes": 47,
+          "chars": 47,
+          "created": 1765000000.0,
+          "levelno": 20,
+          "message": "aaaa",
+          "thread": 1
+        }
+      ],
+      "should_rollover": [
+        false,
+        false
+      ],
+      "stderr_lines": 0,
+      "stderr_written": false
+    },
+    {
+      "backup_count": 3,
+      "files": {
+        "app.log": {
+          "bytes": "MjAyNS0xMi0wNiAxNDo0Njo0MCwwMDAgLSBJTkZPIC0gMDAwMDAxIC0gYWFhYQo="
+        },
+        "app.log.1": {
+          "bytes": "eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4"
+        }
+      },
+      "kind": "rotation",
+      "max_bytes": 40,
+      "name": "existing-base-starts-at-its-size",
+      "pre": {
+        "app.log": "eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4"
+      },
+      "pre_dirs": [],
+      "records": [
+        {
+          "bytes": 47,
+          "chars": 47,
+          "created": 1765000000.0,
+          "levelno": 20,
+          "message": "aaaa",
+          "thread": 1
+        }
+      ],
+      "should_rollover": [
+        true
+      ],
+      "stderr_lines": 0,
+      "stderr_written": false
+    },
+    {
+      "backup_count": 3,
+      "files": {
+        "app.log": {
+          "bytes": "MjAyNS0xMi0wNiAxNDo0Njo0MiwwMDAgLSBJTkZPIC0gMDAwMDAxIC0g5pel5pys6Kqe44Gu6KGM44Gn44GZCg=="
+        },
+        "app.log.1": {
+          "bytes": "MTIzNDU2Nzg="
+        }
+      },
+      "kind": "rotation",
+      "max_bytes": 58,
+      "name": "multibyte-measured-in-characters",
+      "pre": {
+        "app.log": "MTIzNDU2Nzg="
+      },
+      "pre_dirs": [],
+      "records": [
+        {
+          "bytes": 64,
+          "chars": 50,
+          "created": 1765000002.0,
+          "levelno": 20,
+          "message": "日本語の行です",
+          "thread": 1
+        }
+      ],
+      "should_rollover": [
+        true
+      ],
+      "stderr_lines": 0,
+      "stderr_written": false
+    },
+    {
+      "backup_count": 3,
+      "files": {
+        "app.log": {
+          "bytes": "MTIzNDU2NzgyMDI1LTEyLTA2IDE0OjQ2OjQyLDAwMCAtIElORk8gLSAwMDAwMDEgLSDml6XmnKzoqp7jga7ooYzjgafjgZkK"
+        }
+      },
+      "kind": "rotation",
+      "max_bytes": 72,
+      "name": "multibyte-by-would-roll",
+      "pre": {
+        "app.log": "MTIzNDU2Nzg="
+      },
+      "pre_dirs": [],
+      "records": [
+        {
+          "bytes": 64,
+          "chars": 50,
+          "created": 1765000002.0,
+          "levelno": 20,
+          "message": "日本語の行です",
+          "thread": 1
+        }
+      ],
+      "should_rollover": [
+        false
+      ],
+      "stderr_lines": 0,
+      "stderr_written": false
+    },
+    {
+      "backup_count": 3,
+      "files": {
+        "app.log": {
+          "bytes": "MjAyNS0xMi0wNiAxNDo0Njo0MSwwMDAgLSBJTkZPIC0gMDAwMDAxIC0gYmJiYgo="
+        },
+        "app.log.1": {
+          "bytes": "eHh4eHh4eHh4eHh4eHh4eA=="
+        },
+        "app.log.2": {
+          "bytes": "cHJldmlvdXMgb25l"
+        },
+        "app.log.3": {
+          "bytes": "cHJldmlvdXMgdHdv"
+        },
+        "app.log.4": {
+          "bytes": "YmV5b25kIGNvdW50"
+        }
+      },
+      "kind": "rotation",
+      "max_bytes": 63,
+      "name": "chain-shifts-existing-backups",
+      "pre": {
+        "app.log": "eHh4eHh4eHh4eHh4eHh4eA==",
+        "app.log.1": "cHJldmlvdXMgb25l",
+        "app.log.2": "cHJldmlvdXMgdHdv",
+        "app.log.3": "cHJldmlvdXMgdGhyZWU=",
+        "app.log.4": "YmV5b25kIGNvdW50"
+      },
+      "pre_dirs": [],
+      "records": [
+        {
+          "bytes": 47,
+          "chars": 47,
+          "created": 1765000001.0,
+          "levelno": 20,
+          "message": "bbbb",
+          "thread": 1
+        }
+      ],
+      "should_rollover": [
+        true
+      ],
+      "stderr_lines": 0,
+      "stderr_written": false
+    },
+    {
+      "backup_count": 0,
+      "files": {
+        "app.log": {
+          "bytes": "MjAyNS0xMi0wNiAxNDo0Njo0MCwwMDAgLSBJTkZPIC0gMDAwMDAxIC0gYWFhYQoyMDI1LTEyLTA2IDE0OjQ2OjQwLDAwMCAtIElORk8gLSAwMDAwMDEgLSBhYWFhCg=="
+        }
+      },
+      "kind": "rotation",
+      "max_bytes": 47,
+      "name": "zero-backup-count-rolls-without-renames",
+      "pre": {},
+      "pre_dirs": [],
+      "records": [
+        {
+          "bytes": 47,
+          "chars": 47,
+          "created": 1765000000.0,
+          "levelno": 20,
+          "message": "aaaa",
+          "thread": 1
+        },
+        {
+          "bytes": 47,
+          "chars": 47,
+          "created": 1765000000.0,
+          "levelno": 20,
+          "message": "aaaa",
+          "thread": 1
+        }
+      ],
+      "should_rollover": [
+        true,
+        true
+      ],
+      "stderr_lines": 0,
+      "stderr_written": false
+    },
+    {
+      "backup_count": 3,
+      "files": {
+        "app.log": {
+          "bytes": "MjAyNS0xMi0wNiAxNDo0Njo0MCwwMDAgLSBJTkZPIC0gMDAwMDAxIC0gYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEK"
+        }
+      },
+      "kind": "rotation",
+      "max_bytes": 0,
+      "name": "maxbytes-zero-never-rolls",
+      "pre": {},
+      "pre_dirs": [],
+      "records": [
+        {
+          "bytes": 243,
+          "chars": 243,
+          "created": 1765000000.0,
+          "levelno": 20,
+          "message": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "thread": 1
+        }
+      ],
+      "should_rollover": [
+        false
+      ],
+      "stderr_lines": 0,
+      "stderr_written": false
+    },
+    {
+      "backup_count": 3,
+      "files": {
+        "app.log": {
+          "bytes": "MjAyNS0xMi0wNiAxNDo0Njo0MSwwMDAgLSBJTkZPIC0gMDAwMDAxIC0gYmJiYgo="
+        },
+        "app.log.1": {
+          "bytes": "MjAyNS0xMi0wNiAxNDo0Njo0MCwwMDAgLSBJTkZPIC0gMDAwMDAxIC0gYWFhYQo="
+        }
+      },
+      "kind": "rotation",
+      "max_bytes": 94,
+      "name": "second-line-rotates-first-away",
+      "pre": {},
+      "pre_dirs": [],
+      "records": [
+        {
+          "bytes": 47,
+          "chars": 47,
+          "created": 1765000000.0,
+          "levelno": 20,
+          "message": "aaaa",
+          "thread": 1
+        },
+        {
+          "bytes": 47,
+          "chars": 47,
+          "created": 1765000001.0,
+          "levelno": 20,
+          "message": "bbbb",
+          "thread": 1
+        }
+      ],
+      "should_rollover": [
+        false,
+        true
+      ],
+      "stderr_lines": 0,
+      "stderr_written": false
+    },
+    {
+      "backup_count": 3,
+      "files": {
+        "app.log": {
+          "bytes": "MjAyNS0xMi0wNiAxNDo0Njo0MywwMDAgLSBJTkZPIC0gMDAwMDAxIC0gZmlyc3QKc2Vjb25kCg=="
+        }
+      },
+      "kind": "rotation",
+      "max_bytes": 200,
+      "name": "multiline-record-translates-newlines",
+      "pre": {},
+      "pre_dirs": [],
+      "records": [
+        {
+          "bytes": 55,
+          "chars": 55,
+          "created": 1765000003.0,
+          "levelno": 20,
+          "message": "first\nsecond",
+          "thread": 1
+        }
+      ],
+      "should_rollover": [
+        false
+      ],
+      "stderr_lines": 0,
+      "stderr_written": false
+    },
+    {
+      "backup_count": 3,
+      "files": {
+        "app.log": {
+          "bytes": "MjAyNS0xMi0wNiAxNDo0Njo0NCwwMDAgLSBJTkZPIC0gMDAwMDAxIC0gYWxyZWFkeQ0KdHJhbnNsYXRlZAo="
+        }
+      },
+      "kind": "rotation",
+      "max_bytes": 200,
+      "name": "carriage-return-in-message",
+      "pre": {},
+      "pre_dirs": [],
+      "records": [
+        {
+          "bytes": 62,
+          "chars": 62,
+          "created": 1765000004.0,
+          "levelno": 20,
+          "message": "already\r\ntranslated",
+          "thread": 1
+        }
+      ],
+      "should_rollover": [
+        false
+      ],
+      "stderr_lines": 0,
+      "stderr_written": false
+    },
+    {
+      "backup_count": 3,
+      "files": {
+        "app.log": {
+          "bytes": "MjAyNS0xMi0wNiAxNDo0Njo0MywwMDAgLSBJTkZPIC0gMDAwMDAxIC0gZmlyc3QKc2Vjb25kCg=="
+        },
+        "app.log.1": {
+          "bytes": "MTIzNDU2Nzg="
+        }
+      },
+      "kind": "rotation",
+      "max_bytes": 63,
+      "name": "multiline-decides-by-characters",
+      "pre": {
+        "app.log": "MTIzNDU2Nzg="
+      },
+      "pre_dirs": [],
+      "records": [
+        {
+          "bytes": 55,
+          "chars": 55,
+          "created": 1765000003.0,
+          "levelno": 20,
+          "message": "first\nsecond",
+          "thread": 1
+        }
+      ],
+      "should_rollover": [
+        true
+      ],
+      "stderr_lines": 0,
+      "stderr_written": false
+    },
+    {
+      "backup_count": 3,
+      "files": {
+        "app.log": {
+          "bytes": "MjAyNS0xMi0wNiAxNDo0Njo0MywwMDAgLSBJTkZPIC0gMDAwMDAxIC0gZmlyc3QKc2Vjb25kCg=="
+        },
+        "app.log.1": {
+          "bytes": "MTIzNDU2Nzg="
+        }
+      },
+      "kind": "rotation",
+      "max_bytes": 63,
+      "name": "multiline-not-by-bytes",
+      "pre": {
+        "app.log": "MTIzNDU2Nzg="
+      },
+      "pre_dirs": [],
+      "records": [
+        {
+          "bytes": 55,
+          "chars": 55,
+          "created": 1765000003.0,
+          "levelno": 20,
+          "message": "first\nsecond",
+          "thread": 1
+        }
+      ],
+      "should_rollover": [
+        true
+      ],
+      "stderr_lines": 0,
+      "stderr_written": false
+    },
+    {
+      "backup_count": 1,
+      "files": {
+        "app.log": {
+          "bytes": "eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eDIwMjUtMTItMDYgMTQ6NDY6NDAsMDAwIC0gSU5GTyAtIDAwMDAwMSAtIHRyaWdnZXIKMjAyNS0xMi0wNiAxNDo0Njo0MSwwMDAgLSBJTkZPIC0gMDAwMDAxIC0gYWZ0ZXIgZmFpbHVyZQo="
+        },
+        "app.log.1": {
+          "kind": "dir"
+        }
+      },
+      "kind": "rotation",
+      "max_bytes": 87,
+      "name": "rotate-failure-prints-and-continues",
+      "pre": {
+        "app.log": "eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eA==",
+        "app.log.1/child": "a2VlcHMgdGhlIGRpcmVjdG9yeSBub24tZW1wdHk="
+      },
+      "pre_dirs": [
+        "app.log.1"
+      ],
+      "records": [
+        {
+          "bytes": 50,
+          "chars": 50,
+          "created": 1765000000.0,
+          "levelno": 20,
+          "message": "trigger",
+          "thread": 1
+        },
+        {
+          "bytes": 56,
+          "chars": 56,
+          "created": 1765000001.0,
+          "levelno": 20,
+          "message": "after failure",
+          "thread": 1
+        }
+      ],
+      "should_rollover": [
+        true,
+        true
+      ],
+      "stderr_lines": 2,
+      "stderr_written": true
+    },
+    {
+      "backup_count": 1,
+      "files": {
+        "app.log": {
+          "bytes": "eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eDIwMjUtMTItMDYgMTQ6NDY6NDAsMDAwIC0gSU5GTyAtIDAwMDAwMSAtIGxpbmUgYWZ0ZXIgYW4gZW1wdHkgZGlyZWN0b3J5Cg=="
+        },
+        "app.log.1": {
+          "kind": "dir"
+        }
+      },
+      "kind": "rotation",
+      "max_bytes": 87,
+      "name": "empty-directory-as-destination",
+      "pre": {
+        "app.log": "eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eA=="
+      },
+      "pre_dirs": [
+        "app.log.1"
+      ],
+      "records": [
+        {
+          "bytes": 72,
+          "chars": 72,
+          "created": 1765000000.0,
+          "levelno": 20,
+          "message": "line after an empty directory",
+          "thread": 1
+        }
+      ],
+      "should_rollover": [
+        true
+      ],
+      "stderr_lines": 1,
+      "stderr_written": true
+    }
+  ],
+  "format_string": "%(asctime)s - %(levelname)s - %(thread_short)s - %(message)s",
+  "interpreter": "3.12.3",
+  "jst_offset_seconds": 32400,
+  "linesep": "\n",
+  "note": "format cases fabricate LogRecord fields and call the extracted JSTFormatter.format; rotation cases run the extracted WindowsRotatingFileHandler against real files and record the directory contents byte-for-byte. stderr is reduced to whether anything was printed: the OSError wording a failed rename carries is platform-specific.",
+  "platform": "linux",
+  "references": {
+    "web.py": "1c43b75491e18afd5b2a9e6181cad777dca17d942cf88ac67d79e5040c11153b"
+  }
+}

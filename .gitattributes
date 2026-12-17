@@ -1,0 +1,8 @@
+# Sources and measured records are LF on every platform. A CRLF checkout makes gofmt flag every file.
+*.go text eol=lf
+*.md text eol=lf
+*.mod text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+NOTICE text eol=lf

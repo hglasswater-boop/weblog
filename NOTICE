@@ -1,0 +1,35 @@
+weblog - the Web UI log pipeline of github_backup, as a Go package
+=================================================================
+
+This package is a port of the logging setup in github_backup's `src/github_backup/web.py`
+(`setup_logging`, `JSTFormatter`, `JST`, `WindowsRotatingFileHandler`, the queue listener wiring),
+carried out of https://github.com/hglasswater-boop/github_backup-go on 2026-12-17 with no behaviour
+change. Nothing here is a reimplementation of what the Python does: the expected lines in
+testdata/golden/ are produced by the Python classes themselves, extracted from the reference copy by
+AST and run against the stdlib `logging` module.
+
+Reference copy and provenance:
+
+  * `evidence/web.py` is the file the fixtures were generated against. It is the snapshot kept at
+    `tools/reference/python-app/src/github_backup/web.py` in github_backup-go, captured 2026-12-01 from
+    `/mnt/d/code/github_backup` at commit `aae3841b6e391d7ea5ffb30bbe09e9a9c1801850` - that snapshot
+    carried the working-tree changes of `web.py`, which is why its bytes are pinned rather than
+    re-fetched. sha256:
+    `1c43b75491e18afd5b2a9e6181cad777dca17d942cf88ac67d79e5040c11153b`
+  * The fixture files carry that hash in their `references` block, and `golden_test.go` refuses to run
+    the cases unless `evidence/web.py` hashes to it. A moved or edited reference stops the test instead
+    of passing against answers that no longer come from production code.
+  * Interpreters named inside the fixtures: `web-log-windows.json` from CPython 3.11.9 (the
+    interpreter the app runs on - its Dockerfile pins `python:3.11-slim`, and stdlib rotation rules
+    changed after 3.11), `web-log-linux.json` from CPython 3.12.3 (the Linux gate host). Both
+    per-OS on purpose: a rotating handler writes text mode, so a line's bytes depend on newline
+    translation while `shouldRollover` counts characters.
+
+`evidence/probes/` holds the small Python scripts whose measurements the port relies on (rollover
+refusals, deleting an open base, thread ids, stderr write atomicity, year digits at the strftime
+bounds, QueueListener level behaviour). They talk to whatever interpreter you point them at; the
+comments in the Go sources name the one that answered each question.
+
+The application this exists for is [github_backup-go](https://github.com/hglasswater-boop/github_backup-go).
+As of the extraction nothing in that repository imports this package yet - the pipeline is here with
+its fixtures and its guards, and wiring is the application's own step.
